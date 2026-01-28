@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Oyunlar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    header {
+      padding: 1rem;
+      text-align: center;
+      background: #020617;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+    .container {
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      background: #334155;
+    }
+    .card h2 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .game-area {
+      display: none;
+      padding: 1rem;
+      text-align: center;
+    }
+    button {
+      padding: 0.6rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #020617;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0ea5e9;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎮 Mini Oyun Sitesi</h1>
+    <p>Mobil uyumlu, basit ve eğlenceli</p>
+  </header>
+
+  <div class="container" id="menu">
+    <div class="card" onclick="oyunBaslat()">
+      <h2>Sayı Tahmin Oyunu</h2>
+      <p>1–10 arası sayıyı bul</p>
+    </div>
+    <div class="card">
+      <h2>Yakında</h2>
+      <p>Yeni oyun eklenecek</p>
+    </div>
+  </div>
+
+  <div class="game-area" id="game">
+    <h2>Sayı Tahmin Oyunu</h2>
+    <p>1 ile 10 arasında bir sayı tuttum.</p>
+    <input type="number" id="tahmin" min="1" max="10" />
+    <br /><br />
+    <button onclick="kontrolEt()">Tahmin Et</button>
+    <p id="sonuc"></p>
+    <br />
+    <button onclick="geriDon()">Menüye Dön</button>
+  </div>
+
+  <script>
+    let tutulanSayi;
+
+    function oyunBaslat() {
+      tutulanSayi = Math.floor(Math.random() * 10) + 1;
+      document.getElementById("menu").style.display = "none";
+      document.getElementById("game").style.display = "block";
+      document.getElementById("sonuc").innerText = "";
+      document.getElementById("tahmin").value = "";
+    }
+
+    function kontrolEt() {
+      const tahmin = Number(document.getElementById("tahmin").value);
+      const sonuc = document.getElementById("sonuc");
+
+      if (!tahmin) {
+        sonuc.innerText = "Bir sayı gir.";
+        return;
+      }
+
+      if (tahmin === tutulanSayi) {
+        sonuc.innerText = "🎉 Tebrikler! Doğru bildin.";
+      } else if (tahmin < tutulanSayi) {
+        sonuc.innerText = "⬆️ Daha büyük bir sayı dene.";
+      } else {
+        sonuc.innerText = "⬇️ Daha küçük bir sayı dene.";
+      }
+    }
+
+    function geriDon() {
+      document.getElementById("menu").style.display = "grid";
+      document.getElementById("game").style.display = "none";
+    }
+  </script>
+</body>
+</html>
